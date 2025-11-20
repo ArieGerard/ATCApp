@@ -1,6 +1,6 @@
 <script lang="ts">
     import { gameState } from "$lib/services/GameState.svelte";
-    import { startSpawningPlanes } from "$lib/utils/spawnUtils/Spawn";
+    import { startSpawningPlanes, stopSpawningPlanes } from "$lib/utils/spawnUtils/Spawn";
     import { PHASES, PHASE_NAMES } from "$lib/types";
 
     function getPhaseName(phase: PHASES | null): string {
@@ -10,6 +10,7 @@
 </script>
 
 <button onclick={startSpawningPlanes}>Start</button>
+<button onclick={stopSpawningPlanes}>Stop</button>
 <div>
     <h2>Active Planes: {gameState.planeCount}</h2>
 
